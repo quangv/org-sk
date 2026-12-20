@@ -1,0 +1,23 @@
+name = "github-notes-viewer"
+main = "workers/proxy.ts"
+compatibility_date = "2024-11-15"
+
+# Pages serves the static app from apps/github-notes-viewer/
+pages_build_output_dir = "apps/github-notes-viewer"
+
+# The Worker handles /auth/* and /api/* routes; static assets go to Pages.
+
+[vars]
+# GitHub OAuth App credentials — set via `wrangler secret put` or the dashboard.
+# GITHUB_CLIENT_ID = "your-client-id"
+# GITHUB_CLIENT_SECRET = "your-client-secret"
+# GITHUB_REDIRECT_URI = "https://notes-viewer.pages.dev/auth/callback"
+
+# Route /auth/* and /api/* to the Worker.
+[[routes]]
+pattern = "notes-viewer.pages.dev/auth/*"
+zone_id = null
+
+[[routes]]
+pattern = "notes-viewer.pages.dev/api/*"
+zone_id = null

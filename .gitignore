@@ -1,2 +1,14 @@
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Dependency installs
+node_modules/
+
+# Lockfiles
+package-lock.json
+
+# Wrangler build/cache/state dirs (regenerated on deploy/dev)
+apps/github-notes-viewer/.wrangler/
+
+# OS
+.DS_Store
